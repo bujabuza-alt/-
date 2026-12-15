@@ -789,10 +789,10 @@ body.light .schrv-tag-call { color: #c03060; }
 /* ── 오늘 예약 현황 표 (시간|이름|인원|테이블|태그) ── */
 .rvtbl-row {
   display: grid;
-  grid-template-columns: 44px minmax(48px,84px) 34px 58px minmax(84px,1fr);
+  grid-template-columns: 46px 50px minmax(48px,90px) 40px 62px minmax(60px,1fr);
   align-items: center;
-  column-gap: 6px;
-  padding: 10px 13px;
+  column-gap: 5px;
+  padding: 10px 10px;
   border-bottom: 1px solid var(--border);
 }
 .rvtbl-row:last-child { border-bottom: none; }
@@ -802,19 +802,31 @@ body.light .schrv-tag-call { color: #c03060; }
   .rvtbl-row[data-rid]:hover { background: var(--surf2); }
 }
 .rvtbl-head {
-  padding: 7px 13px;
+  padding: 7px 10px;
   background: var(--surf2);
   border-bottom: 1px solid var(--border);
 }
 .rvtbl-th {
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 800;
   color: var(--text3);
   letter-spacing: .03em;
 }
 .rvtbl-th-c { text-align: center; }
+.rvtbl-td-date {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.15;
+  color: var(--text2);
+}
+.rvtbl-date-md { font-size: 15px; font-weight: 800; }
+.rvtbl-date-dow { font-size: 12px; font-weight: 700; color: var(--text3); }
+.rvtbl-td-date.sun .rvtbl-date-dow { color: var(--red); }
+.rvtbl-td-date.sat .rvtbl-date-dow { color: var(--blue); }
+.rvtbl-td-date.today, .rvtbl-td-date.today .rvtbl-date-dow { color: var(--red2); }
 .rvtbl-td-time {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 800;
   color: var(--red2);
 }
@@ -826,7 +838,7 @@ body.light .schrv-tag-call { color: #c03060; }
   min-width: 0;
 }
 .rvtbl-name-txt {
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 700;
   color: var(--text);
   white-space: nowrap;
@@ -845,7 +857,7 @@ body.light .schrv-tag-call { color: #c03060; }
 .rvtbl-guest-badge.new { background: rgba(42,114,200,.14); color: var(--blue); }
 .rvtbl-guest-badge.old { background: rgba(42,154,90,.14); color: var(--green); }
 .rvtbl-td-g {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--text2);
   text-align: center;
@@ -858,7 +870,7 @@ body.light .schrv-tag-call { color: #c03060; }
   min-width: 0;
 }
 .rvtbl-td-tbl-txt {
-  font-size: 14px;
+  font-size: 16px;
   font-weight: 700;
   color: var(--blue);
   text-align: center;
@@ -880,6 +892,7 @@ body.light .schrv-tag-call { color: #c03060; }
   scrollbar-width: none;
 }
 .rvtbl-td-tags::-webkit-scrollbar { display: none; }
+.rvtbl-td-tags .schrv-tag-confirm { font-size: 15px; }
 
 /* ── Improved reservation item visibility ── */
 .schrv-item {
@@ -1391,8 +1404,9 @@ body.light .schrv-tag-call { color: #c03060; }
 .hd-date{font-size:11px;}
 .sl{font-size:10px;font-weight:600;}
 .sb-sec-t,.sb-sec-c{font-size:10px;}
-.wi-tag,.tc-badge,.fdn-dow,.fdn-cnt-badge,.rvtbl-guest-badge{font-size:10px;}
-.rvtbl-src{font-size:9px;}
+.wi-tag,.tc-badge,.fdn-dow,.fdn-cnt-badge{font-size:10px;}
+.rvtbl-guest-badge{font-size:11px;}
+.rvtbl-src{font-size:10px;}
 
 /* 모달: 두 번째 레이어 확인 문구 */
 .md-msg{font-size:13px;line-height:1.6;color:var(--text2);white-space:pre-line;}

@@ -32,6 +32,12 @@ function toggleScheduleEntry(date, shift, staffId, staffName) {
   saveData();
 }
 
+// 근무자 이름: 이름 하나는 한 덩어리로 묶어, 칸이 좁으면 이름 사이에서만 줄이 바뀌게 한다
+function schedNamesHtml(list) {
+  return list.map(function(e, i) {
+    return '<span class="sched-name">' + esc(e.name) + (i < list.length - 1 ? ',' : '') + '</span>';
+  }).join(' ');
+}
 // ── 렌더링: 월간 달력 그리드 (화면 높이에 맞춰 비율로 채우기 — 창 스크롤 방지) ──
 function buildScheduleCalendarHtml() {
   var dows = ['일', '월', '화', '수', '목', '금', '토'];
@@ -56,8 +62,8 @@ function buildScheduleCalendarHtml() {
     var cls = 'sched-day' + (isToday ? ' today' : '') + (dow === 0 ? ' sun' : dow === 6 ? ' sat' : '');
     return '<div class="' + cls + '" data-date="' + ds + '">'
       + '<div class="sched-day-num">' + day + '</div>'
-      + (lunch.length  ? '<div class="sched-shift-line lunch"><span class="sched-shift-tag">런치</span>' + esc(lunch.map(function(e){return e.name;}).join(', ')) + '</div>' : '')
-      + (dinner.length ? '<div class="sched-shift-line dinner"><span class="sched-shift-tag">디너</span>' + esc(dinner.map(function(e){return e.name;}).join(', ')) + '</div>' : '')
+      + (lunch.length  ? '<div class="sched-shift-line lunch"><span class="sched-shift-tag">런치</span>' + schedNamesHtml(lunch) + '</div>' : '')
+      + (dinner.length ? '<div class="sched-shift-line dinner"><span class="sched-shift-tag">디너</span>' + schedNamesHtml(dinner) + '</div>' : '')
       + '</div>';
   }
 
