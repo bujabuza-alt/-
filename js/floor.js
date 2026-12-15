@@ -1295,6 +1295,15 @@ function rvTblCellHtml(r) {
     : '';
   return '<span class="rvtbl-td-tbl'+(tbls.length?'':' unassigned')+'"><span class="rvtbl-td-tbl-txt">'+esc(tblLabel)+'</span>'+srcBadge+'</span>';
 }
+// 예약 현황 표의 "날짜" 칸: 월/일 + 요일 (오늘이면 빨간색으로 강조)
+function rvDateCellHtml(date) {
+  if (!date) return '<span class="rvtbl-td-date"></span>';
+  var p = date.split('-');
+  var dow = new Date(+p[0], +p[1]-1, +p[2]).getDay();
+  var cls = 'rvtbl-td-date' + (date === today() ? ' today' : '') + (dow === 0 ? ' sun' : dow === 6 ? ' sat' : '');
+  return '<span class="'+cls+'"><span class="rvtbl-date-md">'+(+p[1])+'/'+(+p[2])+'</span>'
+    + '<span class="rvtbl-date-dow">('+['일','월','화','수','목','금','토'][dow]+')</span></span>';
+}
 // ── 스케줄 뷰 렌더 ──
 function buildInlinePanelHTML(date) {
   var rvs = S.ress.filter(function(r) {
@@ -1330,6 +1339,7 @@ function buildInlinePanelHTML(date) {
     html += '<div class="schrv-empty">예약이 없습니다</div>';
   } else {
     html += '<div class="rvtbl-row rvtbl-head">'
+      + '<span class="rvtbl-th">날짜</span>'
       + '<span class="rvtbl-th">시간</span>'
       + '<span class="rvtbl-th">이름</span>'
       + '<span class="rvtbl-th rvtbl-th-c">인원</span>'
@@ -1339,6 +1349,7 @@ function buildInlinePanelHTML(date) {
     var custList = getAllCustomers();
     rvs.forEach(function(r) {
       html += '<div class="rvtbl-row" data-rid="'+esc(String(r.id))+'">'
+        + rvDateCellHtml(r.date)
         + '<span class="rvtbl-td-time">'+esc(r.time||'–')+'</span>'
         + '<span class="rvtbl-td-name"><span class="rvtbl-name-txt">'+esc(r.nm||'·')+'</span>'+guestVisitBadgeHtml(matchGuestByRecord(custList, r), r.date)+'</span>'
         + '<span class="rvtbl-td-g">'+esc(String(r.g))+'명</span>'
